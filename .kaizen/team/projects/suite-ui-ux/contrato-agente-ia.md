@@ -248,7 +248,7 @@ código 2 es siempre "no se ejecutó nada" [S1][S4]. No se imprimen variables de
 | Mutación local de proyecto | `new`, `config set`, `generate`, `dns apply --provider none`, `deploy apply` | **ALLOWLIST** con todos los flags explícitos + verificación posterior; `deploy apply`/`dns apply` requieren humano | P3/P4 §5.1 |
 | Red / externos | `domains check/verify/diagnose`, `mail test` | **DENEGADO**: no deterministas y con efectos/consulta externa [S10] | §2; L-5 |
 
-Reglas de salida y错误处理:
+Reglas de salida y manejo de errores:
 
 - **R-S1 · `--no-interactive` nunca bloquea.** Si falta entrada → error 2 inmediato [S6][S11]; si no hay comando → ayuda y 0 [S1]. El agente nunca abre un prompt ni una TUI.
 - **R-S2 · `--output json` nunca mezcla texto decorativo.** Una sola línea compacta en stdout; sin banners, sin colores, sin prosa [S3][S12]. El modo prose no se toca [S3].

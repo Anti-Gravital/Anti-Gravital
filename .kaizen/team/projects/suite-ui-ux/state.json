@@ -1,0 +1,21 @@
+{
+  "slug": "suite-ui-ux",
+  "goal": "Elevar la UI/UX de la terminal de Anti-Gravital: dashboard de proyectos, componentes reutilizables, animaciones y acceso a configuracion, disenado para humanos y agentes IA dentro de una suite self-hosted Rust",
+  "kpi": "Dashboard TUI en una pantalla con >=3 paneles (estado/config/acciones) y >=4 acciones; componentes con tokens de tema y 0 estilos literales; animacion ~10fps con Tick y reduced-motion/NO_COLOR; config solo lectura; cada accion mapea a comando determinista reusable por agente IA (--output json / --no-interactive); tests TestBackend en verde y 0 regresiones; 0 dependencias nuevas, 0 secretos, 0 gasto, sin requerir maquina Windows",
+  "facilitator": "facilitador-equipo",
+  "members": [
+    "facilitador-equipo",
+    "verificador-evidencias",
+    "architect",
+    "product",
+    "dx",
+    "dev3-ui",
+    "qa",
+    "security",
+    "platform-engineer",
+    "ai"
+  ],
+  "stage": "execute",
+  "created": "2026-11-24T01:55:53Z",
+  "updated": "2026-11-24T01:56:06Z"
+}

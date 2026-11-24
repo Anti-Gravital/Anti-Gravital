@@ -1,0 +1,15 @@
+{
+  "slug": "resolver-issues",
+  "goal": "Resolver bugs deterministas de CI (#214/#215) y mejoras reales (monitor chrono, race de métricas)",
+  "kpi": "4 correcciones con CI verde en main; issues cerrados con evidencia real, 0 cierres falsos",
+  "facilitator": "facilitador-equipo",
+  "members": [
+    "verificador-evidencias",
+    "platform-engineer",
+    "qa",
+    "security"
+  ],
+  "stage": "execute",
+  "created": "2026-11-24T01:52:43Z",
+  "updated": "2026-11-24T01:52:43Z"
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "task": "Disenar arquitectura de componentes TUI y dashboard de proyectos sin dependencias nuevas",
+    "owner": "architect",
+    "due": "2026-12-01",
+    "status": "assigned",
+    "created": "2026-11-24T01:56:05Z"
+  },
+  {
+    "task": "Especificar UX/UI: componentes, animaciones, visualizacion y accesibilidad",
+    "owner": "dx",
+    "due": "2026-12-01",
+    "status": "assigned",
+    "created": "2026-11-24T01:56:06Z"
+  },
+  {
+    "task": "Definir contrato CLI determinista para agentes IA (json/no-interactive)",
+    "owner": "ai",
+    "due": "2026-12-01",
+    "status": "assigned",
+    "created": "2026-11-24T01:56:06Z"
+  },
+  {
+    "task": "Mapear navegacion de la suite self-hosted (Docker/K8s/serverless Rust) sin inventar comandos",
+    "owner": "platform-engineer",
+    "due": "2026-12-01",
+    "status": "assigned",
+    "created": "2026-11-24T01:56:06Z"
+  },
+  {
+    "task": "Revision de seguridad: secretos en UI, dependencias, dinero y rutas protegidas",
+    "owner": "security",
+    "due": "2026-12-01",
+    "status": "assigned",
+    "created": "2026-11-24T01:56:06Z"
+  },
+  {
+    "task": "Plan de tests TestBackend y criterios sin regresion",
+    "owner": "qa",
+    "due": "2026-12-01",
+    "status": "assigned",
+    "created": "2026-11-24T01:56:06Z"
+  }
+]

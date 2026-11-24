@@ -7,6 +7,19 @@ aun no etiquetados.
 
 ## [Unreleased]
 
+### Fix CI: pin gitleaks version for the scheduled secret scan (#214)
+
+Fixed:
+
+- Pin `GITLEAKS_VERSION` to `8.30.1` in `.github/workflows/kaizen-security.yml`.
+  It was empty, so the "Instalar gitleaks con checksum verificado" step of the
+  `full-history` job aborted on every scheduled run and the weekly history scan
+  never executed. The bare version matches the workflow URL pattern
+  (`download/v${VERSION}` and `gitleaks_${VERSION}_linux_x64.tar.gz`); the
+  upstream release tag `v8.30.1` publishes assets `gitleaks_8.30.1_linux_x64.tar.gz`
+  and `gitleaks_8.30.1_checksums.txt`. The existing `sha256sum -c` integrity check
+  is unchanged (S-5). Verified read-only via the GitHub Releases API on 2026-11-23.
+
 ### Issue-board reconciliation: wave-29 audit of parents #76 and #142
 
 Added:

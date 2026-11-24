@@ -8,6 +8,7 @@ aun no etiquetados.
 ## [Unreleased]
 
 
+
 ### Fix CI: pin gitleaks version for the scheduled secret scan (#214)
 
 Fixed:
@@ -3811,6 +3812,26 @@ tools/security-report.sh`, `bash tools/test-guardrails.sh` and `git diff --check
 all green. GitHub Actions itself cannot be run locally; the live weekly run is
 verified after merge. Descriptor `docs/kaizen/pr-drafts/community30-denyflag.md`.
 Closes #215.
+
+### Hardening of the `metrics` CI job against push races (`community30/metricsrace`)
+
+Changed:
+
+- `.github/workflows/kaizen-gates.yml`: added workflow-level
+  `concurrency: { group: kaizen-metrics, cancel-in-progress: false }` so
+  concurrent pushes to `main` serialize instead of racing to push
+  `docs/kaizen/data/metrics.jsonl`. No run is cancelled, so no metrics are lost.
+- Replaced the bare `git push` in the `metrics` job with a bounded retry loop
+  (5 attempts): on rejection it does `git pull --rebase origin main` and retries;
+  a failed rebase or exhausted retries returns exit 1 (fail-closed, S-10). No
+  `|| true`, skip or suppression was added; the `framework`, `ratchet` and
+  `content-policy` gates are unchanged.
+- Descriptor `docs/kaizen/pr-drafts/community30-metricsrace.md` (`Refs #208`,
+  `Closes: none`) plus its `docs/pr-drafts/` copy for the tooling.
+
+Follow-up to the latent risk recorded in
+`docs/audits/issue-208-ci-failure-kaizen-gates-verification.md` (#208 already
+closed). No issue is closed here.
 
 ## [0.1.0-alpha.2] - 2026-11-22
 

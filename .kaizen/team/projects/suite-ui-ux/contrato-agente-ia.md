@@ -23,7 +23,7 @@ authority: propose + recommend; sin veto; decide el humano/arquitecto
 
 | Ítem | Valor |
 | --- | --- |
-| Entregable | Este único archivo: `.kaizen/team/projects/suite-ui-ux/charter.md` hermano → `contrato-agente-ia.md` |
+| Entregable | Este único archivo: `.kaizen/team/projects/suite-ui-ux/contrato-agente-ia.md` |
 | Objetivo | Perfil estable y aditivo para que un modelo use `ag` sin TUI, sin secretos y con códigos documentados |
 | KPI que atiende | Cada acción de la TUI equivale a un comando CLI documentado; 0 prompts en modo agente; 0 texto decorativo en JSON; 0 dependencias nuevas; 0 gasto [S16] |
 | Restricción | No se propone código nuevo: todo lo "YA" existe; lo nuevo se etiqueta como propuesta que requiere ADR humano |
@@ -114,7 +114,7 @@ no debe parsearla. Clasificación útil: (a) local determinista: `config get/set
 
 ## 3. Inventario real de `--no-interactive`
 
-Flag global, aceptado antes o después del subcomando; fuerzas la ruta no interactiva: **nunca
+Flag global, aceptado antes o después del subcomando; fuerza la ruta no interactiva: **nunca
 pregunta ni abre la interfaz**; la entrada requerida que falte pasa a ser error [S2][S14][S6].
 También se activa por defecto si stdin/stdout no son TTY, o si `CI`, `AG_NO_TUI` o `TERM=dumb`
 [S2][S9][S14]. `NO_COLOR` solo cambia el tema; **no** desactiva la interacción [S9]. Un build sin
@@ -155,7 +155,7 @@ El contrato debe preservar esa propiedad como invariante, no añadir un modo que
 - **P3 · Lectura JSON, escritura por código.** Mientras no haya forma versionada para mutantes, el agente **no parsea prosa**: comprueba el código de salida y verifica el efecto con una lectura JSON posterior (p. ej. `config set` → `config get`).
 - **P4 · Dos fases para mantenimiento.** Primero una forma read-only (`deploy.plan`, `dns.plan`, `schema.lint`, `env.check`, `config.get`); después la mutación, y solo si la política §6 la permite. Nunca encadenar una mutación sin su verificación.
 - **P5 · Paridad TUI.** Cada entrada `Effect::Launch` tiene su comando documentado en §5.3; la TUI no gana capacidades que el agente no tenga, y el agente no inventa comandos que la TUI no podría lanzar.
-- **P6 · Fail closed y sin secretos.** Sin prompts, sin TTY, sin ANSI, sin values de entorno impresos, sin rutas absolutas inventadas.
+- **P6 · Fail closed y sin secretos.** Sin prompts, sin TTY, sin ANSI, sin valores de entorno impresos, sin rutas absolutas inventadas.
 
 ### 5.2 Capacidades → comandos (tabla contrato)
 
@@ -170,7 +170,7 @@ El contrato debe preservar esa propiedad como invariante, no añadir un modo que
 | Plan de despliegue local | `ag --output json deploy plan --target docker\|k8s`; `deploy status` | `deploy.plan` / `deploy.status` | 0; 1 | lectura |
 | Plan DNS offline | `ag --output json dns plan`; `dns status` | `dns.plan` / `dns.status` | 0; 1 | lectura |
 | Dominios adjuntos | `ag domains list --state <RUTA>` | prosa (sin forma hoy) | 0; 1 | lectura local |
-| Crear proyecto | `ag new <NOMBRE> --template <PLANTILLA> [--with <MODULO>]` | prosa; la TUI imprime el comando equivalente no interactivo | 0; 2 sin nombre/clave inválida; 1 fallo | mutación local permitida |
+| Crear proyecto | `ag new <NOMBRE> --template <PLANTILLA> [--with <MODULO>]` | prosa; la TUI imprime el comando equivalente no interactivo | 0; 2 sin nombre o flag inválido; 1 fallo | mutación local permitida |
 | Configurar | `ag config set <CLAVE> <VALOR>` | prosa; verificar con `config get` | 0; 2 clave desconocida; 1 validación/escritura | mutación local permitida |
 | Mantener artefactos | `ag generate [--schema ... --output ...]`; antes `generate --check` | prosa; verificar con `describe` / `deploy status` | 0; 1 | mutación local permitida |
 | Ejecutar plan local | `ag deploy apply --plan <ID>`; `ag dns apply --provider none --plan <ID>` | prosa; verificar con `deploy status` / `dns status` | 0; 2 uso; 1 fallo | mutación local **con aprobación humana** |

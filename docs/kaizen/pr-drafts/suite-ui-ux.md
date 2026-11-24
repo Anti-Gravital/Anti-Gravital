@@ -35,6 +35,17 @@ No se añade ninguna supresión ni se silencia el aviso (S-10): se documenta aqu
 `git diff --check` → rc=0.
 Pendiente: `scripts/kaizen check` del orquestador.
 
+## Plan de prueba
+1. `cargo fmt --all -- --check` → rc=0.
+2. `cargo test -p ag-cli --features tui` → 282 passed, 0 failed, 0 ignored (61 tests TUI: 54 congelados + 7 nuevos).
+3. `grep -n 'Color::' crates/ag-cli/src/tui/{components,dashboard}.rs` → 0; `grep -n 'Style::new()' home.rs config_form.rs` → 0.
+4. `grep -nE 'std::fs|Command|std::env|config set' dashboard.rs` → 0.
+5. `scripts/kaizen check` y `scripts/kaizen-security check` → verdes; `git diff --check` → rc=0.
+6. `cargo test -p ag-cli --no-default-features` → 2 fallos preexistentes documentados en el outbox (no se silencian).
+
+## Cierre de issues
+Closes #216
+
 ## Excepciones y deuda honesta
 - `cargo test -p ag-cli --no-default-features` falla en 2 tests preexistentes de `tests/json_output.rs` (`workers doctor` no existe sin `workers-runtime`; clap responde antes del envelope 0.2.0). No causado por este cambio; se reporta en el outbox, no se silencia.
 - SEN-01 residual: `tui/config_form.rs` (formulario editable existente) sigue mostrando valores crudos; el dashboard nuevo sí sanea. Escalar a `security`.

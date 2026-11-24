@@ -7,6 +7,31 @@ aun no etiquetados.
 
 ## [Unreleased]
 
+### Weekly security audit: remove invalid cargo-deny flag (issue #215)
+
+Fixed:
+
+- The `security-audit` workflow invoked `cargo deny check --all-features`, an
+  unsupported flag in cargo-deny 0.20.2 (deterministic exit 2 every Monday).
+  Removed the flag in `.github/workflows/security-audit.yml` and in the
+  issue-body label emitted by `tools/security-report.sh`. The weekly tracking
+  issue can now close when both checks pass. No failure is silenced and no
+  suppression was added (S-10).
+- Updated the two `CONTRIBUTING.md` references (EN/ES) that documented the same
+  invalid command, so user documentation and the workflow agree (K-1/K-7).
+- `deny.toml` is unchanged: `all-features = false` remains the supported way to
+  scope the graph. If auditing all features is ever wanted, use
+  `all-features = true` or the global-position `cargo deny --all-features check`
+  (both verified exit 0 locally); this change does not alter that behavior.
+
+Verification: cargo-deny 0.20.2 / cargo 1.99.1. `cargo deny check --all-features`
+-> exit 2 (`unexpected argument`); `cargo deny check` -> exit 0 (`advisories ok,
+bans ok, licenses ok, sources ok`); YAML parse, `bash -n
+tools/security-report.sh`, `bash tools/test-guardrails.sh` and `git diff --check`
+all green. GitHub Actions itself cannot be run locally; the live weekly run is
+verified after merge. Descriptor `docs/kaizen/pr-drafts/community30-denyflag.md`.
+Closes #215.
+
 ### Issue-board reconciliation: wave-29 audit of parents #76 and #142
 
 Added:

@@ -7,6 +7,28 @@ aun no etiquetados.
 
 ## [Unreleased]
 
+### Chrono drift monitor: honest tool-error classification (issue #185, wave 30)
+
+Fixed:
+
+- `scripts/check-chrono-edge.sh` no longer reports a false drift `FAIL` when
+  `cargo deny` exits non-zero without a policy verdict (for example a cold
+  advisory-cache fetch or a network error). Such a run now returns
+  `RESULT: ERROR reason=deny-tool-error-no-verdict` with exit 2, also in
+  `--print-baseline` mode, so a broken run cannot be baked into a new baseline.
+  A non-zero exit WITH a verdict still flows into the hash comparison and yields
+  `FAIL` on real drift; exit 0 with a matching hash still yields `PASS`.
+  Fail-closed is preserved: an ERROR is never a PASS and never a drift FAIL.
+- Documentation (K-7): `docs/audits/chrono-edge-monitor.md` result-semantics
+  table and a new wave-30 section record the three outcomes and the verification
+  evidence. The baseline hash `dd4fb95d...` is unchanged.
+
+Not changed / not claimed:
+
+- Issue #185 remains OPEN and blocked by upstream; this change uses `Refs #185`,
+  never `Closes #185`. No baseline, manifest, lockfile, Rust source, RFC status
+  or CI workflow was changed.
+
 ### Issue-board reconciliation: wave-29 audit of parents #76 and #142
 
 Added:

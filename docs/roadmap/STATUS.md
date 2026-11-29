@@ -62,7 +62,7 @@ Estado: En curso.
 
 ### Entregables externos (no viven en el repositorio)
 
-- [ ] Branding basico: logo, paleta de colores, tipografia. Aplicado al README.
+- [x] Branding basico: logo, paleta de colores, tipografia. Aplicado al README. Verificado 2026-11-29: `docs/assets/anti-gravital-{mark,logo,mark-mono}.svg`, `docs/brand/IDENTIDAD.md` y lockup en `README.md:4,6`. No cierra Fase 0: los demas entregables externos siguen pendientes.
 - [ ] Discord oficial del proyecto con canales requeridos.
 - [ ] Cuenta del proyecto en X o Bluesky para anuncios.
 - [ ] Dominio `antigravital.dev` registrado y apuntando a landing page.

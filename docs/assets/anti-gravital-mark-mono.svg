@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="agMonoTitle">
+  <title id="agMonoTitle">Anti-Gravital: marca monocroma del núcleo suspendido</title>
+  <!-- Un solo color (ag-void) para máxima portabilidad. Para fondo oscuro, sustituir #0B1120 por #F8FAFC. -->
+  <path fill="#0B1120" fill-rule="evenodd" d="M32 13 L41.526 18.5 L41.526 29.5 L32 35 L22.474 29.5 L22.474 18.5 Z M32 19.5 L28.103 21.75 L28.103 26.25 L32 28.5 L35.897 26.25 L35.897 21.75 Z"/>
+  <path fill="#0B1120" d="M32 40 L21.5 46.5 L21.5 49.5 L32 43 L42.5 49.5 L42.5 46.5 Z"/>
+  <path fill="#0B1120" d="M32 46.5 L16 54 L16 56.5 L32 49 L48 56.5 L48 54 Z"/>
+</svg>

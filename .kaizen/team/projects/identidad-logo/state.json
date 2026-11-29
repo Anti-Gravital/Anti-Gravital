@@ -1,0 +1,15 @@
+{
+  "slug": "identidad-logo",
+  "goal": "Proponer e implementar una identidad visual verificable para Anti-Gravital: logo, paleta, tipografia y su uso real en README y documentacion",
+  "kpi": "Assets SVG versionados + guia de identidad + logo aplicado en README con evidencia (rutas y comandos); sin secretos ni dependencias nuevas; kaizen check en verde",
+  "facilitator": "facilitador-equipo",
+  "members": [
+    "marketing",
+    "architect",
+    "finops",
+    "verificador-evidencias"
+  ],
+  "stage": "execute",
+  "created": "2026-11-29T07:41:52Z",
+  "updated": "2026-11-29T07:49:13Z"
+}

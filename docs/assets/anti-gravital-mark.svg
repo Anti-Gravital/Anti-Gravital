@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="agMarkTitle">
+  <title id="agMarkTitle">Anti-Gravital: núcleo hexagonal suspendido sobre dos frentes ascendentes</title>
+  <!-- Núcleo: anillo hexagonal con hueco (fill-rule evenodd). Centro (32,24), R=11, r=4.5 -->
+  <path fill="#4338CA" fill-rule="evenodd" d="M32 13 L41.526 18.5 L41.526 29.5 L32 35 L22.474 29.5 L22.474 18.5 Z M32 19.5 L28.103 21.75 L28.103 26.25 L32 28.5 L35.897 26.25 L35.897 21.75 Z"/>
+  <!-- Campos de levitación: chevrones rellenos (sin stroke) para renderizado portable.
+       Hueco de 5 unidades entre el núcleo (y=35) y el ápice del primer chevrón (y=40). -->
+  <path fill="#0E7490" d="M32 40 L21.5 46.5 L21.5 49.5 L32 43 L42.5 49.5 L42.5 46.5 Z"/>
+  <path fill="#0E7490" d="M32 46.5 L16 54 L16 56.5 L32 49 L48 56.5 L48 54 Z"/>
+</svg>

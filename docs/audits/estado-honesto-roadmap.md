@@ -322,3 +322,25 @@ PY
 
 Verificación de integridad del cambio: `git diff --check` y escaneo de
 contenido (§ "Verify" del descriptor).
+
+---
+
+## Addendum 2026-11-29 — casilla de branding verificada
+
+Este addendum es **aditivo**: no reescribe la auditoría con fecha de corte
+2026-11-22 ni cambia su regla de conteo. El 2026-11-29 se implementó y aplicó
+la identidad visual (`docs/assets/anti-gravital-*.svg`, `docs/brand/IDENTIDAD.md`,
+`README.md:4,6`) y se marcó `STATUS.md:65` (`Branding basico: logo, paleta de
+colores, tipografia. Aplicado al README.`) como `- [x]` con evidencia en la
+misma línea. Recomputando con el bloque de §9:
+
+```
+{'x': 144, '/': 19, ' ': 172} total 335 done% 42.9
+```
+
+- El progreso global pasa de **143/335 = 42.6 %** a **144/335 = 42.9 %**
+  (+1 casilla, +0.3 puntos porcentuales). 19 parciales siguen sin crédito.
+- La Fase 0 **sigue sin cerrar**: los otros entregables externos (Discord,
+  cuenta social, dominio, landing) permanecen `- [ ]` y la puerta pre-Fase 5
+  sigue abierta (#156, #157, deuda).
+- Este cambio no modifica el veto de seguridad abierto ni autoriza publicar.

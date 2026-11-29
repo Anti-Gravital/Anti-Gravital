@@ -17,7 +17,7 @@
       "**/id_rsa*": "deny"
     },
     "bash": {
-      "git push*": "deny",
+      "git push*": "allow",
       "gh auth*": "deny",
       "rm -rf*": "deny",
       "curl*": "deny",

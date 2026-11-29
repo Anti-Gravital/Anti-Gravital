@@ -1,0 +1,18 @@
+{
+  "slug": "inspeccion-estado-real",
+  "goal": "Inspeccionar repositorio, PRs/comentarios, reglas AGENTS.md, logica duplicada y redundancias; producir estado actual honesto y fiel a la implementacion: donde estamos, que es posible hoy y que queremos lograr",
+  "kpi": "Informe con (a) % roadmap recomputable, (b) duplicaciones/redundancias con ruta:linea, (c) posible-hoy vs no-posible-hoy contrastado con codigo y gates, (d) 0 afirmaciones sin source_id o comando reproducible; kaizen-team verify en verde y resultado real de scripts/kaizen check",
+  "facilitator": "facilitador-equipo",
+  "members": [
+    "facilitador-equipo",
+    "verificador-evidencias",
+    "architect",
+    "qa",
+    "analista-negocios",
+    "security",
+    "maintainer-proactivo"
+  ],
+  "stage": "execute",
+  "created": "2026-11-29T07:31:34Z",
+  "updated": "2026-11-29T07:43:06Z"
+}

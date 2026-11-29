@@ -1,0 +1,51 @@
+[
+  {
+    "task": "I1-reglas-y-gobernanza",
+    "owner": "architect",
+    "due": "2026-12-06",
+    "status": "assigned",
+    "created": "2026-11-29T07:31:40Z"
+  },
+  {
+    "task": "I2-codigo-duplicado",
+    "owner": "maintainer-proactivo",
+    "due": "2026-12-06",
+    "status": "assigned",
+    "created": "2026-11-29T07:31:40Z"
+  },
+  {
+    "task": "I3-prs-y-comentarios",
+    "owner": "analista-negocios",
+    "due": "2026-12-06",
+    "status": "assigned",
+    "created": "2026-11-29T07:31:40Z"
+  },
+  {
+    "task": "I4-verificacion-evidencia",
+    "owner": "verificador-evidencias",
+    "due": "2026-12-06",
+    "status": "assigned",
+    "created": "2026-11-29T07:31:40Z"
+  },
+  {
+    "task": "I5-gates-y-tests",
+    "owner": "qa",
+    "due": "2026-12-06",
+    "status": "assigned",
+    "created": "2026-11-29T07:31:40Z"
+  },
+  {
+    "task": "I6-seguridad-y-supresiones",
+    "owner": "security",
+    "due": "2026-12-06",
+    "status": "assigned",
+    "created": "2026-11-29T07:31:40Z"
+  },
+  {
+    "task": "I7-consolidacion-estado",
+    "owner": "facilitador-equipo",
+    "due": "2026-12-06",
+    "status": "assigned",
+    "created": "2026-11-29T07:31:40Z"
+  }
+]

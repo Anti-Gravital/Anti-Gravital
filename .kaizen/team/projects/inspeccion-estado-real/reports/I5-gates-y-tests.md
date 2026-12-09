@@ -32,26 +32,26 @@
 
 ## Gates verdes / ámbar / rojos frente a `docs/audits/PRE_FASE5_RELEASE_GATE.md`
 
-Leyenda: 🟢 verificado hoy con comando ejecutado · 🟡 documento dice `pass` pero NO re-ejecutado en esta tarea · 🔴 `pending` documentado (bloquea Phase 5) · ⚠️ hallazgo abierto fuera de la configuración de la fila.
+Leyenda: [verde] verificado hoy con comando ejecutado · [ambar] documento dice `pass` pero NO re-ejecutado en esta tarea · [rojo] `pending` documentado (bloquea Phase 5) · [aviso] hallazgo abierto fuera de la configuración de la fila.
 
 | Fila de la puerta | Estado documentado | Verificación de esta tarea | Clasificación |
 | --- | --- | --- | --- |
-| Build | pass (2026-05-29) | Sin `cargo build` dedicado; los puntos 7-11 compilaron los targets de test (evidencia indirecta) | 🟡 |
-| Tests | pass (2026-11-21) | Puntos 10 y 11: ambos rc=0, 0 fallos | 🟢 |
-| Clippy | pass (2026-05-29) | No ejecutado | 🟡 |
-| Docs | pass (2026-05-29) | No ejecutado | 🟡 |
-| Audit | pass (2026-11-22) | No ejecutado | 🟡 |
-| Deny | pass (2026-11-22) | No ejecutado | 🟡 |
-| Fuzz smoke | pass (2026-05-29) | No ejecutado | 🟡 |
-| Fuzz 24h | pending (#156) | No ejecutado; sigue pending | 🔴 bloquea Phase 5 |
-| Coverage | pass (2026-05-30) | No ejecutado (`KZ_COVERAGE_CMD` está vacío) | 🟡 |
-| Benchmarks | pending (#157) | No ejecutado; sigue pending | 🔴 bloquea Phase 5 |
-| Examples | pass (2026-05-29) | No ejecutado | 🟡 |
-| Security | pass (2026-05-29) | Punto 2 rc=0, pero cubre el índice stageado vacío, no los 10 crates del Stage 8 | 🟡 |
-| API/DX | pass (2026-05-29) | No ejecutado | 🟡 |
-| Docs honesty | pass (2026-06-11) | No ejecutado | 🟡 |
-| Open debt | pending | No ejecutado; sigue pending | 🔴 bloquea Phase 5 |
-| (fuera de tabla) variante mínima del CLI | — | Punto 8: 2 fallos preexistentes en `json_output.rs` | ⚠️ documentado, no silenciado |
+| Build | pass (2026-05-29) | Sin `cargo build` dedicado; los puntos 7-11 compilaron los targets de test (evidencia indirecta) | [ambar] |
+| Tests | pass (2026-11-21) | Puntos 10 y 11: ambos rc=0, 0 fallos | [verde] |
+| Clippy | pass (2026-05-29) | No ejecutado | [ambar] |
+| Docs | pass (2026-05-29) | No ejecutado | [ambar] |
+| Audit | pass (2026-11-22) | No ejecutado | [ambar] |
+| Deny | pass (2026-11-22) | No ejecutado | [ambar] |
+| Fuzz smoke | pass (2026-05-29) | No ejecutado | [ambar] |
+| Fuzz 24h | pending (#156) | No ejecutado; sigue pending | [rojo] bloquea Phase 5 |
+| Coverage | pass (2026-05-30) | No ejecutado (`KZ_COVERAGE_CMD` está vacío) | [ambar] |
+| Benchmarks | pending (#157) | No ejecutado; sigue pending | [rojo] bloquea Phase 5 |
+| Examples | pass (2026-05-29) | No ejecutado | [ambar] |
+| Security | pass (2026-05-29) | Punto 2 rc=0, pero cubre el índice stageado vacío, no los 10 crates del Stage 8 | [ambar] |
+| API/DX | pass (2026-05-29) | No ejecutado | [ambar] |
+| Docs honesty | pass (2026-06-11) | No ejecutado | [ambar] |
+| Open debt | pending | No ejecutado; sigue pending | [rojo] bloquea Phase 5 |
+| (fuera de tabla) variante mínima del CLI | — | Punto 8: 2 fallos preexistentes en `json_output.rs` | [aviso] documentado, no silenciado |
 
 **Conclusión de gate:** las compuertas locales exigidas por el framework y la fila `Tests` están verdes hoy. La puerta de Phase 5 **sigue abierta** por `Fuzz 24h`, `Benchmarks` y `Open debt` (pendientes documentados). No se movió ninguna fila ni se cerró ningún issue.
 

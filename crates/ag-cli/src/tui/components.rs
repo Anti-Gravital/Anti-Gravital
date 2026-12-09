@@ -233,7 +233,7 @@ impl HelpOverlay<'_> {
     /// Draws the overlay over `area` (normally the whole frame).
     pub(crate) fn render(self, frame: &mut Frame, area: Rect, theme: &Theme) {
         frame.render_widget(Clear, area);
-        let width = area.width.min(72).max(24);
+        let width = area.width.clamp(24, 72);
         let height = (self.lines.len() as u16 + 2).min(area.height.max(3));
         let x = area.x + (area.width.saturating_sub(width)) / 2;
         let y = area.y + (area.height.saturating_sub(height)) / 2;

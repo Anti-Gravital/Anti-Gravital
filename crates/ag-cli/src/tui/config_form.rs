@@ -320,7 +320,7 @@ fn fields_lines<'a>(form: &'a Form, theme: &Theme) -> Vec<Line<'a>> {
         let style = if selected {
             theme.selected
         } else {
-            ratatui::style::Style::new()
+            theme.plain
         };
         lines.push(Line::from(vec![
             Span::styled(format!("{marker}{:<28}", field.key.as_str()), style),

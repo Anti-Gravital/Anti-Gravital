@@ -47,7 +47,10 @@ Cuando un item se complete:
 
 - Estos entregables no son tecnicos, pero su ausencia bloquea la
   promocion de Fase 0 a Fase 1 segun los criterios de salida 0.3.
-- Nada de marca ni branding entra al repositorio hasta que se acuerden
-  los lineamientos visuales con el equipo de diseno.
+- Los lineamientos visuales quedaron acordados el 2026-11-29 en
+  [`docs/brand/IDENTIDAD.md`](../brand/IDENTIDAD.md) (propuesta y evidencia en
+  `.kaizen/team/projects/identidad-logo/`), por solicitud explicita del
+  mantenedor. Por eso la casilla de branding de `docs/roadmap/STATUS.md` ya
+  esta marcada. Los demas entregables externos siguen pendientes.
 - Los canales sociales y de comunidad se anuncian en `README.md` solo
   cuando esten activos, para evitar URLs muertas.

@@ -1,5 +1,10 @@
 # Anti-Gravital
 
+<p align="center">
+  <img src="docs/assets/anti-gravital-logo.svg" alt="Anti-Gravital - el nucleo suspendido" width="320" height="64">
+</p>
+<p align="center"><a href="docs/brand/IDENTIDAD.md">Guia de identidad visual</a> · <a href="docs/assets/anti-gravital-mark.svg">Simbolo</a></p>
+
 Rust-native, modular backend framework for building secure, high-performance
 services with a schema-first workflow: declare your models, endpoints, auth,
 events, mail, domains and workers in a single `.ag` schema, generate the
@@ -556,6 +561,7 @@ technical constitution, and documentation takes precedence over code.
 | --- | --- |
 | [`CLAUDE.md`](CLAUDE.md) | The technical constitution: governance rules, crate boundaries, workflow, quality gates |
 | [`docs/INDEX.md`](docs/INDEX.md) | Master index of all documentation |
+| [`docs/brand/IDENTIDAD.md`](docs/brand/IDENTIDAD.md) and [`docs/assets/`](docs/assets/) | Visual identity: mark, lockup, monochrome variant, colour tokens and usage rules |
 | [`docs/master/`](docs/master/) | The three master documents (Blueprint, Technical Architecture, Roadmap) — the source of truth |
 | [`docs/releases/0.1.0-alpha.2.md`](docs/releases/0.1.0-alpha.2.md) | Scope, known limitations and verification evidence for the alpha |
 | [`docs/roadmap/STATUS.md`](docs/roadmap/STATUS.md) | Live checkbox-level status of every phase |
@@ -1100,6 +1106,7 @@ sobre el codigo.
 | --- | --- |
 | [`CLAUDE.md`](CLAUDE.md) | La constitucion tecnica: reglas de gobernanza, limites entre crates, flujo de trabajo, puertas de calidad |
 | [`docs/INDEX.md`](docs/INDEX.md) | Indice maestro de toda la documentacion |
+| [`docs/brand/IDENTIDAD.md`](docs/brand/IDENTIDAD.md) y [`docs/assets/`](docs/assets/) | Identidad visual: simbolo, lockup, variante monocroma, tokens de color y reglas de uso |
 | [`docs/master/`](docs/master/) | Los tres documentos maestros (Blueprint, Arquitectura Tecnica, Hoja de Ruta) — la fuente de verdad |
 | [`docs/releases/0.1.0-alpha.2.md`](docs/releases/0.1.0-alpha.2.md) | Alcance, limitaciones conocidas y evidencia de verificacion del alpha |
 | [`docs/roadmap/STATUS.md`](docs/roadmap/STATUS.md) | Estado vivo a nivel de casilla de cada fase |

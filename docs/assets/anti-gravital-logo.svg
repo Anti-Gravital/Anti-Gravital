@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" width="320" height="64" role="img" aria-labelledby="agLogoTitle">
+  <title id="agLogoTitle">Anti-Gravital: símbolo del núcleo suspendido y nombre del proyecto</title>
+  <!-- Mark reutilizado del archivo autónomo anti-gravital-mark.svg -->
+  <svg x="0" y="0" width="64" height="64" viewBox="0 0 64 64">
+    <path fill="#4338CA" fill-rule="evenodd" d="M32 13 L41.526 18.5 L41.526 29.5 L32 35 L22.474 29.5 L22.474 18.5 Z M32 19.5 L28.103 21.75 L28.103 26.25 L32 28.5 L35.897 26.25 L35.897 21.75 Z"/>
+    <path fill="#0E7490" d="M32 40 L21.5 46.5 L21.5 49.5 L32 43 L42.5 49.5 L42.5 46.5 Z"/>
+    <path fill="#0E7490" d="M32 46.5 L16 54 L16 56.5 L32 49 L48 56.5 L48 54 Z"/>
+  </svg>
+  <!-- Wordmark: pila de fuentes del sistema, sin webfonts ni referencias externas -->
+  <text x="80" y="42" fill="#0B1120" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.8">Anti-Gravital</text>
+</svg>

@@ -4,7 +4,9 @@
 //! same typed request the flag parser builds, and the caller executes it.
 //! This module is compiled only with the `tui` Cargo feature.
 
+mod components;
 mod config_form;
+mod dashboard;
 mod home;
 mod line;
 mod new_wizard;
@@ -22,6 +24,7 @@ use ratatui::Terminal;
 use crate::config::{ConfigKey, ConfigRequest};
 use crate::interactive::{fits_full_screen, Session};
 use crate::request::{NewProjectRequest, Template};
+use components::Motion;
 use config_form::{msg_for as config_msg_for, view as config_view, Effect as ConfigEffect, Form};
 use home::{msg_for as home_msg_for, view as home_view, Effect as HomeEffect, Model as HomeModel};
 use new_wizard::{msg_for, view, Effect, Wizard};
@@ -127,7 +130,7 @@ pub(crate) fn run_home(session: &Session) -> Option<String> {
         return None;
     }
     let model = HomeModel::new(in_project());
-    run_home_loop(model, session.no_color).ok().flatten()
+    run_home_loop(model, session).ok().flatten()
 }
 
 fn in_project() -> bool {
@@ -137,13 +140,70 @@ fn in_project() -> bool {
     std::fs::read_to_string("Cargo.toml").is_ok_and(|manifest| manifest.contains("ag-core"))
 }
 
-fn run_home_loop(mut model: HomeModel, no_color: bool) -> io::Result<Option<String>> {
-    let theme = Theme::for_session(no_color);
+/// Reduces motion for every opt-out already present in `Session` plus the
+/// explicit `AG_REDUCE_MOTION` signal (no duplicated-prefix alias).
+fn motion_for(session: &Session) -> Motion {
+    let reduced = session.ci
+        || session.no_color
+        || session.ag_no_tui
+        || session.term_is_dumb
+        || session.no_interactive_flag
+        || std::env::var_os("AG_REDUCE_MOTION").is_some_and(|value| !value.is_empty());
+    if reduced {
+        Motion::Reduced
+    } else {
+        Motion::Full
+    }
+}
+
+/// `i` / `d` open the dashboard from the home screen. This is an internal view
+/// transition: no new CLI command and no public `Effect` variant is created.
+fn is_dashboard_key(event: &Event) -> bool {
+    use ratatui::crossterm::event::{KeyCode, KeyEventKind, KeyModifiers};
+    let Event::Key(key) = event else {
+        return false;
+    };
+    key.kind == KeyEventKind::Press
+        && !key.modifiers.contains(KeyModifiers::CONTROL)
+        && matches!(key.code, KeyCode::Char('i') | KeyCode::Char('d'))
+}
+
+/// Builds the sanitised snapshot at the frontier. The dashboard view never
+/// touches the file system; the value is read here through the same executor
+/// layer as `ag config`.
+fn dashboard_snapshot(in_project: bool) -> dashboard::DashboardSnapshot {
+    let project_name = std::env::current_dir()
+        .ok()
+        .and_then(|path| {
+            path.file_name()
+                .map(|name| name.to_string_lossy().into_owned())
+        })
+        .unwrap_or_else(|| text::DASH_UNKNOWN_VALUE.to_owned());
+    let raw = crate::config::current_values(&crate::config::config_path()).unwrap_or_default();
+    dashboard::snapshot_from_config(project_name, None, raw, in_project)
+}
+
+fn run_home_loop(mut model: HomeModel, session: &Session) -> io::Result<Option<String>> {
+    let theme = Theme::for_session(session.no_color);
     let _guard = Guard::enter(CrosstermOps)?;
     let mut terminal = Terminal::new(CrosstermBackend::new(io::stdout()))?;
     loop {
         terminal.draw(|frame| home_view(frame, &model, &theme))?;
-        let Event::Key(key) = event::read()? else {
+        let event = event::read()?;
+        if is_dashboard_key(&event) {
+            let snapshot = dashboard_snapshot(in_project());
+            match dashboard::run_dashboard(
+                snapshot,
+                Theme::for_session(session.no_color),
+                motion_for(session),
+            )? {
+                // Hand the chosen command back to `launch`, the single executor.
+                Some(command) => return Ok(Some(command)),
+                // Esc/q in the dashboard returns to the home screen.
+                None => continue,
+            }
+        }
+        let Event::Key(key) = event else {
             continue;
         };
         let Some(msg) = home_msg_for(key) else {

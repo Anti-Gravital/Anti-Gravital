@@ -1,0 +1,7 @@
+# Iteracion: identidad-logo — logo e identidad visual
+
+- Tarea: proponer e implementar diseno de logo para Anti-Gravital, usarlo en el README y darle identidad (paleta, tipografia, reglas de uso).
+- Decision: concepto «el nucleo suspendido» (hexagono vacio + dos chevrones, hueco de 5 unidades). Tres SVG puro, 7 tokens de color con contraste medido, tipografia del sistema sin dependencias. Aplicado en README por solicitud explicita del usuario; la casilla `STATUS.md:65` NO se marca: `docs/governance/external-deliverables.md:50-51` exige acuerdo humano de diseno.
+- Evidencia real: `python3` WCAG -> 7.55/18.00/5.12/7.24/18.00/10.42/9.45/2.38:1 (ag-core sobre ag-void prohibido); `xml.etree.ElementTree` -> 3 SVG validos con viewBox/role/title; `grep` -> sin scripts ni refs externas; `grep -n` README -> lineas 4, 6, 564, 1109; `git diff --check` -> rc=0; `scripts/kaizen check` -> rc=0 (7 ok); `kaizen-team verify identidad-logo` -> rc=0 pero verde vacio (sin DEC-*), declarado como tal.
+- Resultado: `docs/assets/anti-gravital-{mark,logo,mark-mono}.svg`, `docs/brand/IDENTIDAD.md`, propuesta del proyecto y logo visible en la cabecera del README en ambos idiomas.
+- Aprendizaje: un renderizador MSVG no dibuja `stroke`; los chevrones pasaron a poligonos rellenos y el bbox de 21x23 a 33x45 confirmo la correccion. El cian-600 cumplia 3:1 para graficos pero no 4.5:1 para texto: se fijo cian-700. No se fabrico un `source_id` para una decision de diseno: la evidencia es de comando y se dice que `verify` es verde vacio.

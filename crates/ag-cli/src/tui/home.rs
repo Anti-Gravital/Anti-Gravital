@@ -182,11 +182,7 @@ pub(crate) fn view(frame: &mut Frame, model: &Model, theme: &Theme) {
     for (index, entry) in model.entries.iter().enumerate() {
         let chosen = index == model.selected;
         let marker = if chosen { "> " } else { "  " };
-        let style = if chosen {
-            theme.selected
-        } else {
-            ratatui::style::Style::new()
-        };
+        let style = if chosen { theme.selected } else { theme.plain };
         lines.push(Line::from(Span::styled(
             format!("{marker}{}", entry.label),
             style,

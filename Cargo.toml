@@ -59,7 +59,7 @@ ag-data = { path = "crates/ag-data", version = "0.1.0-alpha.2" }
 ag-dsl = { path = "crates/ag-dsl", version = "0.1.0-alpha.2" }
 ag-workers = { path = "crates/ag-workers", version = "0.1.0-alpha.2" }
 axum = { version = "0.8", default-features = false, features = ["http1", "http2", "tokio", "json", "matched-path", "query", "ws"] }
-async-nats = "0.52"
+async-nats = { version = "0.53", default-features = false, features = ["jetstream", "ring", "server_2_14"] }
 rmp-serde  = "1"
 futures-util = "0.3"
 bytes = "1"
